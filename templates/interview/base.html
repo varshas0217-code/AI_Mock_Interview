@@ -1,0 +1,79 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AI Mock Interview{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            AI<span>Interview.</span>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="nav-link">
+            ◈ Dashboard
+        </a>
+
+        <a href="{% url 'register' %}" class="nav-link">
+            + New Interview
+        </a>
+
+        <p class="nav-label">INTERVIEW</p>
+
+        <a href="{% url 'interview_setup' %}" class="nav-link">
+            ◉ Interview Setup
+        </a>
+
+        <a href="{% url 'result' %}" class="nav-link">
+            ▤ Results
+        </a>
+
+        <div style="margin-top:50px; padding:15px; background:#191e38; border-radius:12px;">
+            <p style="font-size:13px; font-weight:700;">AI Interview System</p>
+            <p class="muted" style="font-size:11px; margin-top:8px;">
+                Prepare. Practice. Succeed.
+            </p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 class="page-title">
+                    {% block heading %}Welcome{% endblock %}
+                </h1>
+
+                <p class="page-subtitle">
+                    {% block subtitle %}Your intelligent interview preparation platform{% endblock %}
+                </p>
+            </div>
+
+            <div class="badge">
+                AI POWERED
+            </div>
+        </header>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

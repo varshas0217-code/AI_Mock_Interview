@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | AI Mock Interview</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #171412;
+            color: #F5EFE6;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .brand span {
+            color: #D6AD78;
+        }
+
+        .login-card {
+            background: #211C18;
+            border: 1px solid rgba(214,173,120,.2);
+            border-radius: 15px;
+            padding: 38px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+        }
+
+        .welcome-text {
+            color: #D6AD78;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #AA9D90;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #E8DCCB;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #171412;
+            border: 1px solid #494037;
+            border-radius: 7px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: .3s;
+        }
+
+        input:focus {
+            border-color: #D6AD78;
+            box-shadow: 0 0 0 3px rgba(214,173,120,.1);
+        }
+
+        input::placeholder {
+            color: #82776C;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #D6AD78;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .sign-in-btn {
+            width: 100%;
+            padding: 15px;
+            background: #D6AD78;
+            color: #211A14;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: .3s;
+            margin-top: 8px;
+        }
+
+        .sign-in-btn:hover {
+            background: #F0D3AC;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(214,173,120,.15);
+        }
+
+        .footer {
+            text-align: center;
+            color: #82776C;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+
+        <div class="brand">
+            AI <span>MOCK INTERVIEW</span>
+        </div>
+
+        <div class="login-card">
+
+            <div class="welcome-text">WELCOME BACK</div>
+
+            <h1>Sign In</h1>
+
+            <p class="subtitle">
+                Enter your credentials to continue your interview journey.
+            </p>
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                            id="showButton"
+                        >
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="sign-in-btn">
+                    SIGN IN →
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="footer">
+            YOUR FUTURE STARTS NOW · AI MOCK INTERVIEW
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.getElementById("showButton");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "HIDE";
+            } else {
+                password.type = "password";
+                button.textContent = "SHOW";
+            }
+        }
+    </script>
+
+</body>
+</html>

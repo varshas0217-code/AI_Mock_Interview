@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Details | AI Mock Interview</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #171412;
+            color: #F5EFE6;
+            font-family: Arial, sans-serif;
+            padding: 35px 20px;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #D6AD78;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading small {
+            color: #D6AD78;
+            letter-spacing: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .heading h1 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin: 14px 0 10px;
+        }
+
+        .heading p {
+            color: #B8AA9B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: #211C18;
+            border: 1px solid rgba(214,173,120,0.25);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+        }
+
+        .form-title {
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(214,173,120,0.18);
+        }
+
+        .form-title h2 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: 500;
+            color: #F5EFE6;
+            margin-bottom: 8px;
+        }
+
+        .form-title p {
+            color: #B8AA9B;
+            font-size: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 23px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #E8D9C7;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        label span {
+            color: #D6AD78;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #514438;
+            border-radius: 7px;
+            background: #171412;
+            color: #F5EFE6;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #82766A;
+        }
+
+        input:focus, select:focus {
+            border-color: #D6AD78;
+            box-shadow: 0 0 0 3px rgba(214,173,120,0.10);
+        }
+
+        select option {
+            background: #211C18;
+            color: #F5EFE6;
+        }
+
+        input[type="file"] {
+            border: 1px dashed #A9855D;
+            padding: 17px;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #D6AD78;
+            color: #211A14;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 5px;
+            margin-right: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hint {
+            color: #A99B8D;
+            font-size: 11px;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(214,173,120,0.18);
+            gap: 15px;
+        }
+
+        .cancel-btn {
+            color: #C5B5A4;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            background: #D6AD78;
+            color: #211A14;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #F0D3AC;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #8F8173;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .form-card {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .button-row {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+
+            .cancel-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <a href="{% url 'dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="heading">
+        <small>AI MOCK INTERVIEW SYSTEM</small>
+        <h1>Let's Get to Know You.</h1>
+        <p>
+            Share your details and resume to begin your
+            personalized interview preparation.
+        </p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-title">
+            <h2>Candidate Information</h2>
+            <p>Enter your details to continue.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name <span>*</span></label>
+                    <input type="text" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span>*</span></label>
+                    <input type="email" name="email"
+                           placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Upload Resume (PDF) <span>*</span></label>
+                    <input type="file" name="resume"
+                           accept=".pdf,application/pdf" required>
+                    <span class="hint">
+                        Please upload your resume in PDF format.
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label>Department <span>*</span></label>
+
+                    <select name="department" id="department" required>
+                        <option value="" disabled selected>
+                            Select Department
+                        </option>
+
+                        <option value="IT / Computer Science">IT / Computer Science</option>
+                        <option value="MCA">MCA</option>
+                        <option value="AI & Data Science">AI & Data Science</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="BBA / MBA">BBA / MBA</option>
+                        <option value="Arts & Science">Arts & Science</option>
+                        <option value="Hotel Management">Hotel Management</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Role <span>*</span></label>
+                    <select name="role" id="role" required disabled>
+                        <option value="">Select Department First</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Work Experience <span>*</span></label>
+
+                    <select name="experience" required>
+                        <option value="" disabled selected>
+                            Select Experience
+                        </option>
+
+                        <option value="Fresher">Fresher</option>
+                        <option value="Less than 1 Year">Less than 1 Year</option>
+                        <option value="1-2 Years">1-2 Years</option>
+                        <option value="2-3 Years">2-3 Years</option>
+                        <option value="3-5 Years">3-5 Years</option>
+                        <option value="5-7 Years">5-7 Years</option>
+                        <option value="7-10 Years">7-10 Years</option>
+                        <option value="10+ Years">10+ Years</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+
+                <a href="{% url 'dashboard' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-btn">
+                    CONTINUE TO INTERVIEW SETUP →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+        AI Mock Interview System
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const departmentSelect = document.getElementById("department");
+    const roleSelect = document.getElementById("role");
+
+    const jobRoles = {
+
+        "IT / Computer Science": [
+            "Software Developer",
+            "Full Stack Developer",
+            "Python Developer",
+            "Java Developer",
+            "Web Developer",
+            "Frontend Developer",
+            "Backend Developer",
+            "Database Administrator",
+            "Software Tester"
+        ],
+
+        "MCA": [
+            "Software Developer",
+            "Full Stack Developer",
+            "Python Developer",
+            "Java Developer",
+            "Web Developer",
+            "Frontend Developer",
+            "Backend Developer",
+            "Django Developer",
+            "Database Administrator",
+            "Software Tester"
+        ],
+
+        "AI & Data Science": [
+            "Data Analyst",
+            "Data Scientist",
+            "Machine Learning Engineer",
+            "AI Engineer",
+            "Data Engineer"
+        ],
+
+        "ECE": [
+            "Embedded Systems Engineer",
+            "VLSI Engineer",
+            "Electronics Engineer",
+            "Network Engineer",
+            "Hardware Engineer"
+        ],
+
+        "EEE": [
+            "Electrical Engineer",
+            "Power Systems Engineer",
+            "Maintenance Engineer",
+            "Electrical Design Engineer"
+        ],
+
+        "Mechanical": [
+            "Mechanical Engineer",
+            "Design Engineer",
+            "Production Engineer",
+            "Quality Engineer",
+            "Maintenance Engineer"
+        ],
+
+        "Civil": [
+            "Civil Engineer",
+            "Site Engineer",
+            "Structural Engineer",
+            "Planning Engineer",
+            "Quantity Surveyor"
+        ],
+
+        "Commerce": [
+            "Accountant",
+            "Financial Analyst",
+            "Tax Assistant",
+            "Auditor",
+            "Banking Executive"
+        ],
+
+        "BBA / MBA": [
+            "HR Executive",
+            "Business Analyst",
+            "Marketing Executive",
+            "Business Development Executive",
+            "Operations Executive",
+            "Management Trainee"
+        ],
+
+        "Arts & Science": [
+            "Content Writer",
+            "Research Assistant",
+            "Teaching Assistant",
+            "Customer Support Executive",
+            "Administrative Executive"
+        ],
+
+        "Hotel Management": [
+            "Hotel Manager",
+            "Front Office Executive",
+            "Food and Beverage Executive",
+            "Guest Relations Executive",
+            "Event Coordinator"
+        ]
+
+    };
+
+    departmentSelect.addEventListener("change", function() {
+
+        const selectedDepartment = departmentSelect.value;
+        const roles = jobRoles[selectedDepartment] || [];
+
+        roleSelect.innerHTML = "";
+
+        if (roles.length > 0) {
+
+            const defaultOption = document.createElement("option");
+            defaultOption.value = "";
+            defaultOption.textContent = "Select Job Role";
+            defaultOption.disabled = true;
+            defaultOption.selected = true;
+
+            roleSelect.appendChild(defaultOption);
+
+            roles.forEach(function(role) {
+
+                const option = document.createElement("option");
+                option.value = role;
+                option.textContent = role;
+
+                roleSelect.appendChild(option);
+
+            });
+
+            roleSelect.disabled = false;
+
+        } else {
+
+            roleSelect.innerHTML =
+                '<option value="">No roles available</option>';
+
+            roleSelect.disabled = true;
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

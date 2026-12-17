@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI Mock Interview</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #171412;
+            color: #F5EFE6;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .welcome-card {
+            width: 100%;
+            max-width: 750px;
+            padding: 65px 35px;
+            text-align: center;
+            background: #211C18;
+            border: 1px solid rgba(214,173,120,0.25);
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+        }
+
+        .welcome-label {
+            color: #D6AD78;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        h1 {
+            color: #F5EFE6;
+            font-family: Georgia, serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        h1 span {
+            display: block;
+            color: #D6AD78;
+            margin-top: 8px;
+        }
+
+        p {
+            color: #B8AA9B;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .start-button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 15px 28px;
+            background: #D6AD78;
+            color: #211A14;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .start-button:hover {
+            background: #F0D3AC;
+            transform: translateY(-3px);
+        }
+
+        @media(max-width:600px) {
+            .welcome-card {
+                padding: 45px 22px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="welcome-card">
+
+        <div class="welcome-label">
+            YOUR INTERVIEW JOURNEY
+        </div>
+
+        <h1>
+            Every Opportunity
+            <span>Begins With You.</span>
+        </h1>
+
+        <p>
+            Build your confidence, showcase your knowledge,
+            and get ready for your next career opportunity.
+        </p>
+
+        <a href="{% url 'register' %}" class="start-button">
+            START INTERVIEW →
+        </a>
+
+    </div>
+
+</body>
+</html>

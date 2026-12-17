@@ -1,0 +1,195 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | AI Mock Interview</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #171412;
+            color: #F5EFE6;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 7%;
+        }
+
+        .logo {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #D6AD78;
+        }
+
+        .nav-label {
+            color: #B8AA9B;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 35px 20px 70px;
+        }
+
+        .content {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            color: #D6AD78;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.15;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        h1 span {
+            color: #D6AD78;
+            font-style: italic;
+        }
+
+        .description {
+            color: #B8AA9B;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 530px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 55px;
+            height: 1px;
+            background: #B98C5B;
+            margin: 32px auto;
+        }
+
+        .all-best {
+            color: #E8CBA6;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 35px;
+        }
+
+        .start-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            padding: 16px 27px;
+            background: #D6AD78;
+            color: #211A14;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #F0D3AC;
+            transform: translateY(-4px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #82776C;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 23px 6%;
+            }
+
+            .nav-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            AI <span>MOCK INTERVIEW</span>
+        </div>
+
+        <div class="nav-label">
+            YOUR CAREER JOURNEY
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="content">
+
+            <div class="eyebrow">
+                WELCOME TO YOUR NEXT CHAPTER
+            </div>
+
+            <h1>
+                Your Next Opportunity
+                <span>Starts Here.</span>
+            </h1>
+
+            <p class="description">
+                Welcome to your AI Mock Interview experience.
+                Take a deep breath, trust your preparation,
+                and show the best version of yourself.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="all-best">
+                Believe in Yourself. All the Best!
+            </div>
+
+            <a href="{% url 'login' %}" class="start-btn">
+                LET'S BEGIN <span>→</span>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        AI MOCK INTERVIEW SYSTEM · YOUR FUTURE STARTS NOW
+    </footer>
+
+</body>
+</html>

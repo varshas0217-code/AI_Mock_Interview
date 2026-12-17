@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Result Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f4f8;
+            color: #20243a;
+        }
+
+        header {
+            background: #171b36;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-box {
+            background: #f5f5fb;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail-box p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-box h3 {
+            font-size: 16px;
+        }
+
+        .score-card {
+            background: linear-gradient(120deg, #282b59, #7048c8);
+            color: white;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .question-card {
+            border-left: 5px solid #7654d6;
+        }
+
+        .question-card h3 {
+            color: #5b43b5;
+            margin-bottom: 15px;
+        }
+
+        .question-card h4 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            background: #f5f5fb;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .keyword {
+            display: inline-block;
+            background: #e8f7ed;
+            color: #237a42;
+            padding: 7px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .missing {
+            background: #fff0ed;
+            color: #c34b3b;
+        }
+
+        .feedback {
+            background: #f0edff;
+            padding: 14px;
+            border-radius: 8px;
+            color: #5740a3;
+        }
+
+        .note {
+            text-align: center;
+            color: #777;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 600px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Mock Interview System</h1>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h2>Interview Result Dashboard</h2>
+        <p>Your interview performance summary</p>
+    </div>
+
+    <div class="card">
+
+        <h2>Candidate Details</h2>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <p>Candidate Name</p>
+                <h3>{{ candidate.name }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Email Address</p>
+                <h3>{{ candidate.email }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Department</p>
+                <h3>{{ candidate.department }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Job Role</p>
+                <h3>{{ candidate.role }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Experience</p>
+                <h3>{{ candidate.experience }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card score-card">
+
+        <h2>Total Interview Score</h2>
+
+        <div class="score">
+            {{ total_score }} / 50
+        </div>
+
+        <p>Maximum Score: 50</p>
+
+    </div>
+
+    <h2 style="margin-bottom:20px;">Question-wise Evaluation</h2>
+
+    {% for item in evaluation_results %}
+
+        <div class="card question-card">
+
+            <h3>Question {{ forloop.counter }}</h3>
+
+            <p>{{ item.question }}</p>
+
+            <h4>Your Answer</h4>
+
+            <div class="answer">
+                {{ item.answer }}
+            </div>
+
+            <h4>Score</h4>
+
+            <p><strong>{{ item.score }} / 10</strong></p>
+
+            <h4>Matched Keywords</h4>
+
+            {% for keyword in item.matched_keywords %}
+                <span class="keyword">{{ keyword }}</span>
+            {% empty %}
+                <p>No matched keywords.</p>
+            {% endfor %}
+
+            <h4>Missing Keywords</h4>
+
+            {% for keyword in item.missing_keywords %}
+                <span class="keyword missing">{{ keyword }}</span>
+            {% empty %}
+                <p>No missing keywords.</p>
+            {% endfor %}
+
+            <h4>Feedback</h4>
+
+            <div class="feedback">
+                {{ item.feedback }}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p>No evaluation results available.</p>
+        </div>
+
+    {% endfor %}
+
+    <p class="note">
+        Note: Answers are evaluated using basic keyword matching.
+    </p>
+
+</div>
+
+</body>
+</html>
