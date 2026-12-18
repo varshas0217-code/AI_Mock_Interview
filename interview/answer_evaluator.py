@@ -1,74 +1,99 @@
- 
-def get_expected_keywords(question, round_name="Technical"):
 
-    question = question.lower()
+import os
+import json
+from pathlib import Path
+from dotenv import load_dotenv
+from groq import Groq
 
-    if round_name == "Aptitude":
-        return [
-            "method",
-            "calculation",
-            "reasoning",
-            "answer"
+
+# Load the project's .env file directly
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env", override=True)
+
+
+def evaluate_answer(question, answer, round_name, role):
+
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+
+    if not api_key:
+        raise ValueError("Groq API Key not found. Check the project .env file.")
+
+    client = Groq(api_key=api_key)
+
+    prompt = f"""
+You are an experienced professional interview evaluator.
+
+Evaluate the candidate's answer carefully.
+
+Interview Round: {round_name}
+Job Role: {role}
+
+Question:
+{question}
+
+Candidate Answer:
+{answer}
+
+Evaluation Rules:
+
+1. Check whether the answer is factually correct.
+2. For Aptitude, verify the actual calculation and final answer.
+3. For Technical, verify technical concepts and identify mistakes.
+4. For HR, evaluate relevance, clarity and completeness.
+5. Do not give marks just because keywords are present.
+6. If the answer is wrong, provide the correct answer.
+7. Explain the mistake in simple English.
+8. Give one useful improvement suggestion.
+9. Do not invent candidate experience.
+
+Return ONLY valid JSON in this format:
+
+{{
+    "status": "Correct or Wrong or Needs Improvement",
+    "score": 0,
+    "correct_answer": "Correct answer",
+    "explanation": "Explain why the answer is correct or wrong",
+    "mistakes": "Mistakes in candidate answer",
+    "suggestion": "How to improve the answer"
+}}
+
+Score must be between 0 and 10.
+For HR, use Needs Improvement when the answer is incomplete
+but not factually wrong.
+"""
+
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[
+                {"role": "user", "content": prompt}
+            ],
+            temperature=0.2,
+            response_format={"type": "json_object"}
+        )
+
+        result = response.choices[0].message.content
+        evaluation = json.loads(result)
+
+        required_keys = [
+            "status",
+            "score",
+            "correct_answer",
+            "explanation",
+            "mistakes",
+            "suggestion"
         ]
 
-    if round_name == "HR":
-        return [
-            "communication",
-            "teamwork",
-            "responsibility",
-            "experience",
-            "goal"
-        ]
+        for key in required_keys:
+            if key not in evaluation:
+                raise ValueError(f"AI evaluation missing: {key}")
 
-    keyword_map = {
-        "python": ["python", "programming", "syntax", "language"],
-        "oops": ["class", "object", "inheritance", "polymorphism", "encapsulation"],
-        "database": ["database", "table", "record", "sql"],
-        "django": ["django", "framework", "model", "view", "template"],
-        "html": ["html", "tags", "elements", "web page"],
-        "java": ["java", "class", "object", "method"],
-        "sql": ["sql", "query", "table", "database"]
-    }
+        evaluation["score"] = max(
+            0, min(10, float(evaluation["score"]))
+        )
 
-    for topic, keywords in keyword_map.items():
-        if topic in question:
-            return keywords
+        return evaluation
 
-    return ["explanation", "example", "concept"]
-
-
-def evaluate_answer(answer, expected_keywords):
-
-    answer = answer.lower()
-
-    matched_keywords = []
-    missing_keywords = []
-
-    for keyword in expected_keywords:
-
-        if keyword.lower() in answer:
-            matched_keywords.append(keyword)
-        else:
-            missing_keywords.append(keyword)
-
-    total_keywords = len(expected_keywords)
-
-    score = (
-        len(matched_keywords) / total_keywords
-    ) * 10
-
-    if score >= 7:
-        feedback = "Good Answer! Keep it up."
-
-    elif score >= 4:
-        feedback = "Average Answer. Improve your explanation."
-
-    else:
-        feedback = "Needs Improvement. Practice this topic again."
-
-    return {
-        'score': round(score, 2),
-        'matched_keywords': matched_keywords,
-        'missing_keywords': missing_keywords,
-        'feedback': feedback
-    }
+    except Exception as e:
+        print("GROQ EVALUATION ERROR:", str(e))
+        raise

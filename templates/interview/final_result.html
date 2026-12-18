@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Interview Result</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #171412;
+            color: #F5EFE6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .result-card {
+            width: 100%;
+            max-width: 650px;
+            background: #211C18;
+            border: 1px solid #66513d;
+            border-radius: 18px;
+            padding: 45px 35px;
+            text-align: center;
+        }
+
+        .logo {
+            color: #D6AD78;
+            font-size: 15px;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        .symbol {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #D6AD78;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            color: #B8AA9B;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .candidate {
+            background: #171412;
+            border: 1px solid #493b2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .candidate p {
+            color: #B8AA9B;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .candidate h3 {
+            color: #F5EFE6;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            color: #D6AD78;
+            font-size: 35px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 11px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .selected {
+            background: #183b2a;
+            color: #8de0ad;
+        }
+
+        .not-selected {
+            background: #49231e;
+            color: #ffaaa0;
+        }
+
+        .thank-you {
+            border-top: 1px solid #493b2e;
+            margin-top: 30px;
+            padding-top: 25px;
+        }
+
+        .thank-you h2 {
+            color: #D6AD78;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .thank-you p {
+            color: #B8AA9B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            color: #928477;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 500px) {
+            .result-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-card">
+
+    <div class="logo">
+        AI MOCK INTERVIEW SYSTEM
+    </div>
+
+    {% if selected %}
+
+        <div class="symbol">🏆</div>
+
+        <h1>Congratulations, {{ candidate.name }}!</h1>
+
+        <p class="message">
+            You have successfully completed all three interview rounds.
+            Your performance has met the selection criteria.
+        </p>
+
+        <div class="status selected">
+            SELECTED
+        </div>
+
+        <div class="candidate">
+
+            <p>Candidate Name</p>
+            <h3>{{ candidate.name }}</h3>
+
+            <p>Job Role</p>
+            <h3>{{ candidate.role }}</h3>
+
+            <p>Final HR Round Score</p>
+
+            <div class="score">
+                {{ total_score }} / 10
+            </div>
+
+        </div>
+
+        <h2 style="color:#D6AD78;">
+            You're Job Ready!
+        </h2>
+
+        <p class="message">
+            Keep learning, stay confident, and move forward
+            towards your career goals.
+        </p>
+
+    {% else %}
+
+        <div class="symbol">🌱</div>
+
+        <h1>Keep Moving Forward!</h1>
+
+        <p class="message">
+            Thank you for completing the interview process.
+            This result is one step in your learning journey.
+            Keep practising and improving your skills.
+        </p>
+
+        <div class="status not-selected">
+            NOT SELECTED
+        </div>
+
+        <div class="candidate">
+
+            <p>Candidate Name</p>
+            <h3>{{ candidate.name }}</h3>
+
+            <p>Job Role</p>
+            <h3>{{ candidate.role }}</h3>
+
+            <p>Final HR Round Score</p>
+
+            <div class="score">
+                {{ total_score }} / 10
+            </div>
+
+        </div>
+
+        <p class="message">
+            Every interview is a learning opportunity.
+            Don't give up. Keep improving!
+        </p>
+
+    {% endif %}
+
+    <div class="thank-you">
+
+        <h2>Thank You!</h2>
+
+        <p>
+            Thank you for attending the AI Mock Interview.
+            We appreciate your time and effort.
+            <br>
+            All the Best for Your Future!
+        </p>
+
+    </div>
+
+    <div class="footer">
+        AI Mock Interview System
+        <br>
+        Wishing you success in your career journey.
+    </div>
+
+</div>
+
+</body>
+</html>
+

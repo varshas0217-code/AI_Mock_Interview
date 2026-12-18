@@ -39,6 +39,15 @@ class InterviewRound(models.Model):
         default='Pending'
     )
 
+    # Automatically calculated next round date
+    next_round_date = models.DateField(
+        null=True,
+        blank=True
+    )
+
+    # Prevent duplicate email notifications
+    notification_sent = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

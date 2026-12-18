@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Setup | AI Mock Interview</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #171412;
+            color: #F5EFE6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #211C18;
+            padding: 24px 7%;
+            border-bottom: 1px solid #45372B;
+        }
+
+        header h1 {
+            color: #D6AD78;
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            color: #D6AD78;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #B8AA9B;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #211C18;
+            border: 1px solid #45372B;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            color: #D6AD78;
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #2A241F;
+            border: 1px solid #45372B;
+            padding: 17px;
+            border-radius: 9px;
+        }
+
+        .detail-box p {
+            color: #B8AA9B;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .detail-box h3 {
+            color: #F5EFE6;
+            font-size: 16px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: #D6AD78;
+            color: #171412;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #E8C69B;
+        }
+
+        .note {
+            color: #B8AA9B;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI MOCK INTERVIEW SYSTEM</h1>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h2>Interview Setup</h2>
+        <p>Review your profile and get ready for your interview journey.</p>
+    </div>
+
+    <div class="card">
+
+        <h2 class="section-title">Candidate Details</h2>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <p>Candidate Name</p>
+                <h3>{{ candidate.name }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Email Address</p>
+                <h3>{{ candidate.email }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Department</p>
+                <h3>{{ candidate.department }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Job Role</p>
+                <h3>{{ candidate.role }}</h3>
+            </div>
+
+            <div class="detail-box">
+                <p>Experience</p>
+                <h3>{{ candidate.experience }}</h3>
+            </div>
+
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit">
+                Start Interview
+            </button>
+
+            <p class="note">
+                Your interview consists of three rounds:
+                Aptitude, Technical and HR.
+                Each round will be conducted sequentially.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

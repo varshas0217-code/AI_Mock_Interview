@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Mock Interview - Interview Round</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #171412;
+            color: #F5EFE6;
+        }
+
+        header {
+            padding: 24px 7%;
+            border-bottom: 1px solid #493b2e;
+        }
+
+        header h1 {
+            color: #D6AD78;
+            font-size: 23px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            color: #D6AD78;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #B8AA9B;
+            line-height: 1.6;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .detail-card {
+            background: #211C18;
+            padding: 18px;
+            border: 1px solid #493b2e;
+            border-radius: 12px;
+        }
+
+        .detail-card p {
+            color: #B8AA9B;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .detail-card h3 {
+            color: #F5EFE6;
+            font-size: 16px;
+        }
+
+        .question-card {
+            background: #211C18;
+            border: 1px solid #493b2e;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+        }
+
+        .question-card h3 {
+            color: #D6AD78;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .question-card .question {
+            color: #F5EFE6;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            background: #171412;
+            color: #F5EFE6;
+            border: 1px solid #66513d;
+            border-radius: 9px;
+            resize: vertical;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #D6AD78;
+        }
+
+        textarea::placeholder {
+            color: #928477;
+        }
+
+        .answer-label {
+            color: #D6AD78;
+            margin-bottom: 12px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .speech-btn {
+            margin-top: 12px;
+            padding: 11px 18px;
+            background: transparent;
+            color: #D6AD78;
+            border: 1px solid #D6AD78;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .speech-btn:hover {
+            background: #D6AD78;
+            color: #171412;
+        }
+
+        .speech-status {
+            color: #B8AA9B;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            background: #D6AD78;
+            color: #171412;
+            border: none;
+            padding: 15px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 35px;
+        }
+
+        .submit-btn:hover {
+            background: #E5C49B;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 25px;
+            }
+
+            .question-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Mock Interview System</h1>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>{{ round_name }} Interview Round</h2>
+        <p>Take your time, understand each question, and answer with confidence.</p>
+    </div>
+
+    <div class="details">
+
+        <div class="detail-card">
+            <p>Candidate</p>
+            <h3>{{ candidate.name }}</h3>
+        </div>
+
+        <div class="detail-card">
+            <p>Job Role</p>
+            <h3>{{ candidate.role }}</h3>
+        </div>
+
+        <div class="detail-card">
+            <p>Experience</p>
+            <h3>{{ candidate.experience }}</h3>
+        </div>
+
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for question in question_list %}
+
+            <div class="question-card">
+
+                <h3>Question {{ forloop.counter }}</h3>
+
+                <p class="question">{{ question.question }}</p>
+
+                <label class="answer-label">
+                    Your Answer (Type or Speak in English)
+                </label>
+
+                <textarea
+                    id="answer_{{ forloop.counter }}"
+                    name="answer_{{ forloop.counter }}"
+                    placeholder="Type your answer here or use the microphone..."
+                    required
+                ></textarea>
+
+                <button
+                    type="button"
+                    class="speech-btn"
+                    onclick="startSpeech({{ forloop.counter }})">
+                    🎤 Speak Answer
+                </button>
+
+                <p
+                    class="speech-status"
+                    id="status_{{ forloop.counter }}">
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">
+            Submit Answers →
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    function startSpeech(questionNumber) {
+
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+        const status = document.getElementById(
+            "status_" + questionNumber
+        );
+
+        const answerBox = document.getElementById(
+            "answer_" + questionNumber
+        );
+
+        if (!SpeechRecognition) {
+            status.textContent =
+                "Speech recognition is not supported in this browser. Please use Google Chrome.";
+            return;
+        }
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        status.textContent = "Listening... Please speak in English.";
+
+        recognition.onresult = function(event) {
+
+            const spokenText =
+                event.results[0][0].transcript;
+
+            if (answerBox.value.trim() !== "") {
+                answerBox.value += " " + spokenText;
+            } else {
+                answerBox.value = spokenText;
+            }
+
+            status.textContent =
+                "Speech converted to text successfully.";
+        };
+
+        recognition.onerror = function() {
+            status.textContent =
+                "Could not recognize speech. Please try again.";
+        };
+
+        recognition.onend = function() {
+            if (status.textContent ===
+                "Listening... Please speak in English.") {
+                status.textContent = "Microphone stopped.";
+            }
+        };
+
+        recognition.start();
+    }
+</script>
+
+</body>
+</html>
